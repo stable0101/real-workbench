@@ -1,0 +1,20 @@
+# Render.com 一键部署配置（免费版）
+# 用法：把本文件夹推到 GitHub 公开仓库后，打开
+#   https://render.com/deploy?repo=https://github.com/你的用户名/仓库名
+# 用 GitHub 登录 Render，一路点 Create 即可。
+services:
+  - type: web
+    name: daily-workbench
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: "npm install"
+    startCommand: "node server.js"
+    healthCheckPath: "/"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # 若要数据永久保存（不被重启清空），请在 Render 给本服务加一个 Disk，
+      # 挂载路径填 /data，并把下面这行注释打开（删除行首的 #）：
+      # - key: DATA_DIR
+      #   value: /data
